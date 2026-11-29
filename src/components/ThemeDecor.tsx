@@ -66,7 +66,7 @@ export const Petals: React.FC = () => {
 };
 
 /**
- * Logo ZažijVR jako sob Rudolf (jen vánoční motiv): parohy na brýlích VR, červený nos mezi V a R.
+ * Logo Zažij VR jako sob Rudolf (jen vánoční motiv): parohy na brýlích VR, červený nos mezi V a R.
  * SVG ve stejných souřadnicích jako obrázek loga (150 × 50) – přes něj, parohy přesahují nahoru.
  */
 export const RudolphOverlay: React.FC = () => (

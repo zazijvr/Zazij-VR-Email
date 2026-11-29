@@ -127,11 +127,11 @@ export default function MobileHeader({
           type="button"
           onClick={openZazijvrWeb}
           title="zazijvr.cz"
-          aria-label="Otevřít web ZažijVR"
+          aria-label="Otevřít web Zažij VR"
           className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-1 transition-all duration-500 ease-out active:scale-95 ${isSearchActive ? 'opacity-0 invisible scale-50' : 'opacity-100 visible scale-100'}`}
         >
           <span className="vr-logo-wrap relative block">
-            <img src="/cropped-logo-neon-pruhledna-150x50.png" alt="ZažijVR" draggable="false" className="vr-neon-logo h-7 w-auto object-contain" />
+            <img src="/cropped-logo-neon-pruhledna-150x50.png" alt="Zažij VR" draggable="false" className="vr-neon-logo h-7 w-auto object-contain" />
             <span className="vr-logo-tint vr-neon-logo" aria-hidden="true" />
             <RudolphOverlay />
           </span>

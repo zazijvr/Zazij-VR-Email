@@ -32,7 +32,7 @@ pub fn run() {
             .plugin(tauri_plugin_process::init())
             .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
             use tauri::{Emitter, Manager};
-            // Odkaz mailto: z jiné aplikace, když už ZažijVR Email běží → okno otevře nový e-mail
+            // Odkaz mailto: z jiné aplikace, když už Zažij VR Email běží → okno otevře nový e-mail
             if let Some(url) = mailto::find(&args) {
                 if let Some(state) = app.try_state::<mailto::PendingMailto>() {
                     if let Ok(mut p) = state.0.lock() { *p = Some(url); }
@@ -124,7 +124,7 @@ pub fn run() {
             #[cfg(desktop)]
             {
                 use tauri::Manager;
-                let show_i = tauri::menu::MenuItem::with_id(app, "show", "Otevřít ZažijVR", true, None::<&str>)?;
+                let show_i = tauri::menu::MenuItem::with_id(app, "show", "Otevřít Zažij VR", true, None::<&str>)?;
                 let quit_i = tauri::menu::MenuItem::with_id(app, "quit", "Ukončit", true, None::<&str>)?;
                 let menu = tauri::menu::MenuBuilder::new(app).item(&show_i).item(&quit_i).build()?;
 

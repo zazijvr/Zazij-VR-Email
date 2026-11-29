@@ -194,7 +194,7 @@ ls -la "$OUT"
 echo "🚀 Zveřejňuji v$VERSION v $RELEASES_REPO…"
 gh release create "v$VERSION" \
   --repo "$RELEASES_REPO" \
-  --title "ZažijVR Email $VERSION" \
+  --title "Zažij VR Email $VERSION" \
   --notes "$NOTES" \
   --latest \
   "$OUT/$LINUX_ASSET" "$OUT/$WINDOWS_ASSET" "$OUT/latest.json"

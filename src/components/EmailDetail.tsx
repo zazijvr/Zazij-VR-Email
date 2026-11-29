@@ -657,7 +657,7 @@ ${ccLine}
         <div className="z-10 flex flex-col items-center opacity-20 hover:opacity-40 transition-opacity">
           <img
             src="/cropped-logo-neon-pruhledna-150x50.png"
-            alt="ZažijVR Watermark"
+            alt="Zažij VR Watermark"
             className="h-28 object-contain grayscale brightness-200"
           />
         </div>
@@ -1131,7 +1131,7 @@ ${ccLine}
                     overflow-x: auto;
                   }
                   
-                  /* Naprosté zprůhlednění všech pozadí, ať sklem prosvítá ZažijVR modř */
+                  /* Naprosté zprůhlednění všech pozadí, ať sklem prosvítá Zažij VR modř */
                   body, html, table, tr, td, div, span, font, center, tbody, thead { 
                     background-color: transparent !important; 
                     background: transparent !important;

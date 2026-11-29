@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instalace ZažijVR Email jako AppImage (Linux). Další verze si aplikace stahuje sama.
+# Instalace Zažij VR Email jako AppImage (Linux). Další verze si aplikace stahuje sama.
 #
 #   scripts/install-appimage.sh                  stáhne poslední verzi z GitHubu
 #   scripts/install-appimage.sh cesta.AppImage   nainstaluje místní soubor
@@ -39,8 +39,8 @@ rm -rf "$TMP"
 cat > "$DESKTOP" <<EOF
 [Desktop Entry]
 Type=Application
-Name=ZažijVR Email
-Comment=E-mail a kalendář ZažijVR
+Name=Zažij VR Email
+Comment=E-mail a kalendář Zažij VR
 Exec="$APP" %u
 Icon=zazijvr-email
 StartupWMClass=zazijvr-email
@@ -50,11 +50,11 @@ Terminal=false
 StartupNotify=true
 EOF
 command -v update-desktop-database >/dev/null && update-desktop-database "$(dirname "$DESKTOP")" >/dev/null 2>&1 || true
-# Odkazy mailto: (prohlížeč, soubory…) – ZažijVR Email jako výchozí poštovní klient
+# Odkazy mailto: (prohlížeč, soubory…) – Zažij VR Email jako výchozí poštovní klient
 # (%u v Exec předá odkaz aplikaci; jde změnit v Nastavení systému → Výchozí aplikace → E-mailový klient)
 command -v xdg-mime >/dev/null && xdg-mime default zazijvr-email.desktop x-scheme-handler/mailto >/dev/null 2>&1 || true
 
-echo "✅ Nainstalováno do $APP – aplikaci najdete v nabídce jako „ZažijVR Email“."
+echo "✅ Nainstalováno do $APP – aplikaci najdete v nabídce jako „Zažij VR Email“."
 if command -v pacman >/dev/null && pacman -Qq 2>/dev/null | grep -qx 'zažij-vr-email'; then
   echo "ℹ️  Starou verzi z balíčku odeberte: sudo pacman -R zažij-vr-email"
 fi

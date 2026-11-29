@@ -25,7 +25,7 @@ KEYPASS_FILE="${ANDROID_KEYPASS_FILE:-$HOME/.tauri/zazijvr-android.pass}"
 VERSION=$(python3 -c "import json;print(json.load(open('src-tauri/tauri.conf.json'))['version'])")
 BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
 
-# Android projekt (src-tauri/gen/android) vytvořit, když chybí, a dát mu ikony ZažijVR
+# Android projekt (src-tauri/gen/android) vytvořit, když chybí, a dát mu ikony Zažij VR
 if [ ! -d src-tauri/gen/android ]; then
   npx tauri android init --ci
 fi

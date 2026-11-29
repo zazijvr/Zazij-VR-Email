@@ -21,7 +21,7 @@ export interface ThemeInfo {
 export const THEMES: ThemeInfo[] = [
   {
     id: 'zazijvr',
-    name: 'ZažijVR',
+    name: 'Zažij VR',
     desc: 'Neonový, tmavě modrý',
     preview: { bg: '#061026', card: '#0d1b38', line: '#1e293b', accent: '#00f3ff', text: '#e2e8f0', muted: '#64748b', link: '#00f3ff', linkHover: '#f72585' },
   },

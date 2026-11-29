@@ -175,12 +175,12 @@ export default function Sidebar({
       <div className="flex justify-center w-full px-4 mb-4 md:mb-6">
         {/* Logo – probliká jako neon, klik otevře zazijvr.cz. Výška 44 px: značka, ne dominanta panelu
             (obrázek má 150 × 50 px, takže se ani nezvětšuje do rozmazání) */}
-        <button type="button" onClick={openZazijvrWeb} title="zazijvr.cz" aria-label="Otevřít web ZažijVR"
+        <button type="button" onClick={openZazijvrWeb} title="zazijvr.cz" aria-label="Otevřít web Zažij VR"
           className="hover:scale-105 active:scale-95 transition-transform">
           <span className="vr-logo-wrap relative block">
             <img
               src="/cropped-logo-neon-pruhledna-150x50.png"
-              alt="ZažijVR"
+              alt="Zažij VR"
               className="vr-neon-logo h-11 w-auto object-contain"
               draggable="false"
             />

@@ -42,7 +42,7 @@ jobs:
       - name: Sign Release APK
         run: |
           # Vygenerovani testovaciho klice uvnitr kontejneru pro podepsani aplikace
-          keytool -genkey -v -keystore release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias my-alias -dname "CN=ZažijVR" -storepass android -keypass android
+          keytool -genkey -v -keystore release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias my-alias -dname "CN=Zažij VR" -storepass android -keypass android
           
           # Nalezeni nejnovejsi verze Android build-tools
           BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)

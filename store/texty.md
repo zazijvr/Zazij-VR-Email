@@ -1,9 +1,9 @@
-# ZažijVR E-mail & Kalendář – texty pro Google Play
+# Zažij VR E-mail & Kalendář – texty pro Google Play
 
 ## Název aplikace (max. 30 znaků)
 
 ```
-ZažijVR E-mail & Kalendář
+Zažij VR E-mail & Kalendář
 ```
 
 ## Stručný popis (max. 80 znaků)
@@ -15,7 +15,7 @@ Neonová pošta a kalendář v jednom: Gmail, Seznam i vlastní doména.
 ## Úplný popis (max. 4000 znaků)
 
 ```
-ZažijVR E-mail & Kalendář spojuje poštu a diář do jedné přehledné aplikace v neonovém stylu Zažij VR. Všechny schránky i schůzky máš po ruce na jednom místě – rychle, přehledně a bez reklam.
+Zažij VR E-mail & Kalendář spojuje poštu a diář do jedné přehledné aplikace v neonovém stylu Zažij VR. Všechny schránky i schůzky máš po ruce na jednom místě – rychle, přehledně a bez reklam.
 
 📬 VŠECHNY SCHRÁNKY NA JEDNOM MÍSTĚ
 • Gmail – bezpečné přihlášení přes Google
@@ -44,7 +44,7 @@ ZažijVR E-mail & Kalendář spojuje poštu a diář do jedné přehledné aplik
 • České státní svátky
 
 🎨 VYBER SI VZHLED
-• ZažijVR – neonový, tmavě modrý
+• Zažij VR – neonový, tmavě modrý
 • Světlý – na sluníčko
 • Tmavý – klidný grafit
 • Sakura – pastelová, s kvetoucí větvičkou
@@ -60,7 +60,7 @@ Vytvořilo Zažij VR – pojízdná virtuální realita.
 
 ```
 • Nová ikona aplikace s neonovou obálkou
-• Motivy vzhledu: ZažijVR, Světlý, Tmavý, Sakura a Vánoční
+• Motivy vzhledu: Zažij VR, Světlý, Tmavý, Sakura a Vánoční
 • Klepnutí na upozornění otevře správný účet
 • Drobné opravy a vylepšení
 ```

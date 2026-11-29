@@ -4,6 +4,6 @@ Comment=Zazij VR Email Client
 Exec=zazijvr-email
 StartupWMClass=zazijvr-email
 Icon=zazijvr-email
-Name=ZažijVR Email
+Name=Zažij VR Email
 Terminal=false
 Type=Application

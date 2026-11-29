@@ -66,4 +66,4 @@ echo "🚀 Spouštím instalaci přes Pacman (vynucené přeskočení špatně p
 sudo pacman -Udd "$ZST_FILE" --noconfirm
 
 echo "✅ HOTOVO! Aplikace je plně nainstalována do vašeho systému."
-echo "👉 Můžete ji nyní najít ve start menu pod názvem 'ZažijVR Email' nebo 'Zažij VR Email'."
+echo "👉 Můžete ji nyní najít ve start menu pod názvem 'Zažij VR Email' nebo 'Zažij VR Email'."

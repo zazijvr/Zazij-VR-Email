@@ -279,7 +279,7 @@ fn notify_all(app: &AppHandle, account: &str, mails: Vec<NewMail>) {
 #[cfg(target_os = "linux")]
 fn show(app: &AppHandle, title: &str, body: &str, open: OpenRequest) {
     let handle = notify_rust::Notification::new()
-        .appname("ZažijVR E-mail")
+        .appname("Zažij VR E-mail")
         .summary(title)
         .body(body)
         .icon("mail-message-new")

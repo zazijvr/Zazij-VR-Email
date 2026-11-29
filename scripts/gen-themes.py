@@ -2,7 +2,7 @@
 """Vygeneruje src/themes.css – barvy motivů (Nastavení → Vzhled) jako CSS proměnné „R G B“.
 
 Tailwind (tailwind.config.js) bere barvy z proměnných --c-<token> a --tw-<paleta>-<odstín>
-s výchozí hodnotou = původní neonový motiv ZažijVR. Motivy je přepíšou na <html data-theme="…">.
+s výchozí hodnotou = původní neonový motiv Zažij VR. Motivy je přepíšou na <html data-theme="…">.
 Světlé motivy (Světlý, Sakura) palety otočí (slate-200 ↔ slate-800 …): světlý text na tmavém
 pozadí se tak stane tmavým na světlém. Spuštění: python3 scripts/gen-themes.py
 """
@@ -39,7 +39,7 @@ def palette_vars(mapping):
 def tokens(t):
     return ''.join(f'  --c-{k}: {trip(v)};\n' for k, v in t.items())
 
-# Výchozí motiv ZažijVR (neon) – musí odpovídat výchozím hodnotám v tailwind.config.js
+# Výchozí motiv Zažij VR (neon) – musí odpovídat výchozím hodnotám v tailwind.config.js
 DEFAULT = {'navy': '#061026', 'navy-deep': '#020817', 'navy-card': '#0a1630', 'navy-light': '#0d1b38',
            'neon-blue': '#00f3ff', 'neon-purple': '#f72585', 'neon-rose': '#d9257b', 'neon-red': '#ff3366',
            'neon-amber': '#f59e0b', 'danger': '#ef4444', 'danger-soft': '#fb7185', 'white': '#ffffff'}

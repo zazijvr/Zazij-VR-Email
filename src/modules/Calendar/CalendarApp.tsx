@@ -289,7 +289,7 @@ export default function CalendarApp({
                   notifiedEventsRef.current.add(ev.id);
                   if (await ensurePermission()) {
                      sendNotification({
-                        title: 'ZažijVR Kalendář',
+                        title: 'Zažij VR Kalendář',
                         body: `Událost začíná za ${effectiveMinutes} min:\n${ev.title}`,
                         actionTypeId: 'event_alert',
                         sound: 'message-new-instant' 
@@ -305,7 +305,7 @@ export default function CalendarApp({
                   startedEventsRef.current.add(ev.id);
                   if (await ensurePermission()) {
                      sendNotification({
-                        title: 'ZažijVR Kalendář',
+                        title: 'Zažij VR Kalendář',
                         body: `Nyní začíná:\n${ev.title}`,
                         actionTypeId: 'event_start',
                         sound: 'message-new-instant' 

@@ -1,4 +1,4 @@
-# Instalační manuál: ZažijVR E-mail & Kalendář
+# Instalační manuál: Zažij VR E-mail & Kalendář
 
 ## Linux (CachyOS / Arch i ostatní)
 
@@ -14,7 +14,7 @@ curl -fsSL https://raw.githubusercontent.com/zazijvr/Zazij-VR-Email-releases/mai
 
 Případně z klonu projektu: `scripts/install-appimage.sh` (nebo `scripts/install-appimage.sh soubor.AppImage`).
 
-Aplikace se uloží do `~/Applications/ZazijVR-Email.AppImage` a objeví se v nabídce jako **„ZažijVR Email“**.
+Aplikace se uloží do `~/Applications/ZazijVR-Email.AppImage` a objeví se v nabídce jako **„Zažij VR Email“**.
 
 Přechod ze staré verze (balíček přes pacman): `sudo pacman -R zažij-vr-email`.
 

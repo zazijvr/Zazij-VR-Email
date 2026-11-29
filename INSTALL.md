@@ -1,4 +1,4 @@
-# Podrobný průvodce instalací (ZažijVR Email & Kalendář)
+# Podrobný průvodce instalací (Zažij VR Email & Kalendář)
 
 Tento návod vás provede **úplně od nuly** až k plně funkční aplikaci na čistém systému Arch Linux / CachyOS. Nemusíte nic hádat – pokud půjdete krok za krokem, instalace zaručeně proběhne bez chyb.
 
@@ -66,7 +66,7 @@ chmod +x install-cachyos.sh
 3. Promění kontejner přes zprovozněný `debtap` na Arch Linux instanci a okamžitě ji nainstaluje natvrdo do vašeho systému.
 
 🎉 **HOTOVO!**
-Po dokončení byste měli najít **ZažijVR Email** normálně vyhledáním v aplikačním menu (startu) vašeho Linuxu i s hezkou ikonkou.
+Po dokončení byste měli najít **Zažij VR Email** normálně vyhledáním v aplikačním menu (startu) vašeho Linuxu i s hezkou ikonkou.
 
 ---
 

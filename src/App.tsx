@@ -267,7 +267,7 @@ function App() {
   }, [googleToken, appMode]);
   const [unreadCounts, setUnreadCounts] = useState<UnreadCounts>({});
   const [triggerCompose, setTriggerCompose] = useState(0);
-  // Odkaz mailto: z jiné aplikace (ZažijVR Email jako výchozí poštovní klient) → nový e-mail s předvyplněním
+  // Odkaz mailto: z jiné aplikace (Zažij VR Email jako výchozí poštovní klient) → nový e-mail s předvyplněním
   const [mailtoRequest, setMailtoRequest] = useState<(MailtoRequest & { n: number }) | null>(null);
   useEffect(() => {
     const take = () => {

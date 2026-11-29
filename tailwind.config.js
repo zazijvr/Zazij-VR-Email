@@ -2,7 +2,7 @@
 import twColors from 'tailwindcss/colors';
 
 // Barvy jsou CSS proměnné „R G B“ (kvůli průhlednosti: bg-neon-blue/20). Výchozí hodnota = neonový
-// motiv ZažijVR; ostatní motivy (Nastavení → Vzhled) je přepíšou v src/themes.css (scripts/gen-themes.py).
+// motiv Zažij VR; ostatní motivy (Nastavení → Vzhled) je přepíšou v src/themes.css (scripts/gen-themes.py).
 const trip = (hex) => {
   const h = hex.replace('#', '');
   return `${parseInt(h.slice(0, 2), 16)} ${parseInt(h.slice(2, 4), 16)} ${parseInt(h.slice(4, 6), 16)}`;

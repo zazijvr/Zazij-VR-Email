@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ikona Android aplikace ZažijVR E-mail – neonová obálka (rodina ikon s Moje Károu).
+"""Ikona Android aplikace Zažij VR E-mail – neonová obálka (rodina ikon s Moje Károu).
 
 Vytvoří src-tauri/icons/android/*: adaptivní ikonu (pozadí + popředí + jednobarevná pro tematické
 ikony Androidu 13+) a klasické ic_launcher / ic_launcher_round pro starší Androidy.

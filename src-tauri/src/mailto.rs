@@ -1,4 +1,4 @@
-//! Odkazy mailto: z jiných aplikací (prohlížeč, soubory…) – když je ZažijVR Email nastavený jako
+//! Odkazy mailto: z jiných aplikací (prohlížeč, soubory…) – když je Zažij VR Email nastavený jako
 //! výchozí poštovní klient. Systém spustí aplikaci s argumentem „mailto:…“ (soubor .desktop: Exec … %u):
 //!  - první spuštění: odkaz se uloží a okno si ho vyzvedne příkazem take_pending_mailto,
 //!  - aplikace už běží: single-instance předá argumenty běžící instanci → uloží + událost „open-mailto“.

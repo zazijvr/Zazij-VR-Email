@@ -166,7 +166,7 @@ body.email-detail-active #mobile-user {
 @media (prefers-reduced-motion: reduce) {
   .anim-detail-in { animation: none; }
 }
-/* Logo ZažijVR: neonové probliknutí jednou za 10 s (stejně jako v aplikaci Moje Kára) */
+/* Logo Zažij VR: neonové probliknutí jednou za 10 s (stejně jako v aplikaci Moje Kára) */
 @keyframes vrNeonBlink {
   0%, 12%, 100% { opacity: 0.9; filter: drop-shadow(0 0 6px rgb(var(--c-neon-blue) / 0.35)); }
   1%   { opacity: 0.25; }
@@ -243,7 +243,7 @@ html.composer-open #root {
 
 /* ═════════ Motivy (Nastavení → Vzhled) – barvy v themes.css, tady jen doplňky ═════════ */
 :root[data-scheme="light"] select { color-scheme: light; }
-/* Logo ZažijVR v ostatních motivech: obrys loga (PNG jako maska) vybarvený akcentem motivu,
+/* Logo Zažij VR v ostatních motivech: obrys loga (PNG jako maska) vybarvený akcentem motivu,
    původní neonový obrázek jen drží místo */
 .vr-logo-tint { display: none; }
 :root[data-theme] .vr-logo-tint {

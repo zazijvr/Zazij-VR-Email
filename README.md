@@ -1,4 +1,4 @@
-# ZažijVR - Email & Calendar (Kiosk)
+# Zažij VR - Email & Calendar (Kiosk)
 
 Tento repozitář obsahuje zdrojové kódy pro e-mailový a kalendářový klient pro potřeby Zažij VR. Aplikace běží na nativní vrstvě **Tauri (v2)** nad React/Vite frontendem s neonovým cyberpunkovým "Glassmorphism" vizuálem.
 

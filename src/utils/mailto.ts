@@ -1,5 +1,5 @@
 // Rozbor odkazu mailto: (RFC 6068) pro nový e-mail – adresát, kopie, předmět, text.
-// Přichází z jiných aplikací, když je ZažijVR Email výchozí poštovní klient (viz src-tauri/src/mailto.rs).
+// Přichází z jiných aplikací, když je Zažij VR Email výchozí poštovní klient (viz src-tauri/src/mailto.rs).
 export interface MailtoRequest {
   to: string;
   cc: string;
