@@ -1,6 +1,7 @@
 import type { CalendarEvent } from '../../../types/calendar';
 import { Search, ChevronLeft, ChevronRight, Loader2, Plus } from 'lucide-react';
 import { Mascot } from '../../../components/Mascot';
+import { XmasGarland, XmasLights } from '../../../components/ThemeDecor';
 import { getEventBgColor, getEventSolidColor, getEventColor } from '../utils/eventColors';
 
 interface MonthViewProps {
@@ -198,8 +199,11 @@ export default function MonthView({
   return (
     <div className="w-full h-full flex flex-col overflow-hidden">
       <div className="flex flex-shrink-0 items-center justify-between gap-4 p-5 md:p-8 border-b border-neon-blue/20 bg-navy-card backdrop-blur-md relative z-10 overflow-visible">
+         {/* Vánoce: větev s baňkami místo neonových žil a světýlka přes spodní hranu */}
+         <div className="hidden md:block"><XmasGarland className="absolute right-0 top-0 w-[300px] h-[130px] pointer-events-none z-[6]" /></div>
+         <XmasLights />
          {/* Dekorativní kyberpunkové žíly Header */}
-         <div className="hidden md:block absolute right-0 top-0 h-[114px] w-[400px] overflow-hidden pointer-events-none opacity-50 z-[5]">
+         <div className="vr-xmas-hide hidden md:block absolute right-0 top-0 h-[114px] w-[400px] overflow-hidden pointer-events-none opacity-50 z-[5]">
              <svg width="100%" height="100%" viewBox="0 0 400 114" fill="none" xmlns="http://www.w3.org/2000/svg">
                <defs>
                  <filter id="rightGlowSVG" x="-20%" y="-20%" width="140%" height="140%">

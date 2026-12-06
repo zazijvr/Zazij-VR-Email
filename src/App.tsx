@@ -23,7 +23,7 @@ import type { UnreadCounts, UserInfo } from './types/account';
 import type { GmailLabel } from './types/gmail';
 import type { MoveRequest } from './types/email';
 import { imapListAccounts, imapListFolders } from './services/imap';
-import { Petals, Snowfall, XmasThemePrompt } from './components/ThemeDecor';
+import { Petals, SantaFlyby, Snowfall, XmasThemePrompt } from './components/ThemeDecor';
 import { initSeasonalTheme, resolveXmasPrompt, xmasPromptPending } from './theme';
 import {
   MailProviderProvider, createGmailProvider, createImapProvider, imapCustomFolders, imapId, imapUnreadCounts,
@@ -884,6 +884,7 @@ function App() {
     <div className="flex flex-col h-[100dvh] w-full overflow-hidden app-bg relative md:border border-neon-blue/20 shadow-2xl select-none pt-[env(safe-area-inset-top)]">
       {/* Výzdoba motivů – vidět jen ve vánočním / Sakuře */}
       <Snowfall />
+      <SantaFlyby />
       <Petals />
       {xmasPrompt && (
         <XmasThemePrompt

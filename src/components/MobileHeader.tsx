@@ -4,7 +4,7 @@ import { getAvatarInitial } from '../utils/emailParser';
 import { openZazijvrWeb } from '../utils/zazijvrWeb';
 import type { SwitcherAccount } from './AccountSwitcher';
 import { RudolphOverlay } from './ThemeDecor';
-import { SakuraBranch } from './ThemeDecor';
+import { SakuraBranch, XmasGarland, XmasLights } from './ThemeDecor';
 import UnreadBadge from './UnreadBadge';
 
 interface MobileHeaderProps {
@@ -88,6 +88,9 @@ export default function MobileHeader({
       {/* Motiv desky plošných spojů – vedle ikony uživatele, oříznutý výškou hlavičky */}
       {/* Motiv Sakura: místo neonových čar kvetoucí větev z pravého horního rohu (za ikonou účtu) */}
       <SakuraBranch flip className="absolute right-0 top-0 w-[150px] h-[66px] pointer-events-none z-0" />
+      {/* Vánoce: menší větev s baňkami (za ikonou účtu) a světýlka pod hlavičkou */}
+      <XmasGarland className="absolute right-0 top-0 w-[150px] h-[66px] pointer-events-none z-0" />
+      <XmasLights count={10} />
       <div className="vr-corner-art absolute right-0 top-0 h-full w-[250px] pointer-events-none opacity-60 z-0 overflow-hidden">
          <img src="/neon_corner.png" alt="" draggable="false" className="vr-neon-art absolute right-0 top-0 w-[170px] h-auto max-w-none" />
       </div>

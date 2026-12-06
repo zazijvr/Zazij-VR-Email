@@ -14,7 +14,7 @@ import type { GmailLabel } from '../../types/gmail';
 import type { UnreadCounts } from '../../types/account';
 import type { ComposerConfig, ComposerSuccess } from '../../types/composer';
 import { Mascot } from '../../components/Mascot';
-import { SakuraBranch } from '../../components/ThemeDecor';
+import { SakuraBranch, XmasGarland, XmasLights } from '../../components/ThemeDecor';
 import { useHistoryBack } from '../../hooks/useHistoryBack';
 
 const errorText = (err: unknown) => (err instanceof Error ? err.message : String(err));
@@ -348,6 +348,9 @@ export default function EmailApp({ googleToken, activeFolder, unreadCounts, setU
           {/* Neonové čáry – ukotvené ke spodku hlavičky, takže „zatékají“ pod její spodní okraj */}
           {/* Motiv Sakura: místo neonových čar kvetoucí větev z pravého horního rohu */}
           <SakuraBranch flip className="absolute right-0 top-0 w-[300px] h-[130px] pointer-events-none z-[6]" />
+          {/* Vánoce: jedlová větev s baňkami a světýlka přes spodní hranu */}
+          <XmasGarland className="absolute right-0 top-0 w-[300px] h-[130px] pointer-events-none z-[6]" />
+          <XmasLights />
           <div className="vr-corner-art absolute right-0 top-0 bottom-0 w-[340px] overflow-hidden pointer-events-none opacity-70 z-[5]">
             <img src="/neon_corner.png" alt="" draggable="false" className="vr-neon-art absolute right-0 bottom-0 h-[170px] w-auto max-w-none" />
           </div>

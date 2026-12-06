@@ -3,6 +3,7 @@ import type { CalendarEvent } from '../../../types/calendar';
 import { Search, Clock, ChevronRight } from 'lucide-react';
 import { Mascot } from '../../../components/Mascot';
 import { getEventSolidColor } from '../utils/eventColors';
+import { XmasGarland, XmasLights } from '../../../components/ThemeDecor';
 
 interface AgendaViewProps {
   events: CalendarEvent[];
@@ -75,8 +76,11 @@ export default function AgendaView({
             {/* Horní neonová linka (pro konzistenci) */}
             <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-neon-blue/80 via-neon-blue/20 to-transparent shadow-[0_0_15px_rgb(var(--c-neon-blue)/0.5)] pointer-events-none z-20"></div>
 
+            {/* Vánoce: větev s baňkami a světýlka */}
+            <XmasGarland className="absolute right-0 top-0 w-[300px] h-[130px] pointer-events-none z-[6]" />
+            <XmasLights />
             {/* Dekorativní kyberpunkové žíly - Efekt vrácený na pravou stranu */}
-            <div className="absolute right-0 top-0 h-[150px] w-[300px] overflow-hidden pointer-events-none opacity-70 z-[5]">
+            <div className="vr-xmas-hide absolute right-0 top-0 h-[150px] w-[300px] overflow-hidden pointer-events-none opacity-70 z-[5]">
                <img src="/neon_corner.png" alt="" draggable="false" className="vr-neon-art absolute right-0 bottom-0 h-[170px] w-auto max-w-none" />
             </div>
             

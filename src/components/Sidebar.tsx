@@ -4,7 +4,7 @@ import { getVersion } from '@tauri-apps/api/app';
 import type { GmailLabel } from '../types/gmail';
 import { openZazijvrWeb } from '../utils/zazijvrWeb';
 import type { UnreadCounts } from '../types/account';
-import { RudolphOverlay } from './ThemeDecor';
+import { RudolphOverlay, SnowCap, XmasCorner } from './ThemeDecor';
 import type { DragPayload, MoveRequest } from '../types/email';
 
 export type AppMode = 'email' | 'calendar';
@@ -228,7 +228,9 @@ export default function Sidebar({
       {/* Na mobilu se účty přepínají v horní hlavičce (MobileHeader) */}
       {appMode === 'email' && <div className="hidden md:block">{accountSwitcher}</div>}
 
-      <div className="px-4 mb-4 md:mb-8">
+      <div className="px-4 mb-4 md:mb-8 relative">
+        {/* Vánoce: sníh napadaný na tlačítku */}
+        <SnowCap className="left-5 right-5" />
         {appMode === 'email' ? (
             <button 
               onClick={onComposeNew}
@@ -259,7 +261,9 @@ export default function Sidebar({
       <div className="w-full h-[1px] mb-4 mt-2 bg-gradient-to-r from-neon-blue/0 via-neon-blue/60 to-neon-blue/0 shadow-[0_0_10px_rgb(var(--c-neon-blue)/0.6)] pointer-events-none"></div>
 
       {/* Neonové čáry dole – hotový obrázek (bez živých filtrů, nic nestojí) */}
-      <img src="/neon_sidebar.png" alt="" draggable="false" className="vr-neon-art absolute left-0 bottom-0 w-full h-auto opacity-60 pointer-events-none select-none z-0" />
+      <img src="/neon_sidebar.png" alt="" draggable="false" className="vr-neon-art vr-sidebar-art absolute left-0 bottom-0 w-full h-auto opacity-60 pointer-events-none select-none z-0" />
+      {/* Vánoce: místo neonových čar zasněžená krajinka se stromečkem a sněhulákem */}
+      <XmasCorner className="absolute left-0 bottom-0 w-full h-auto max-h-[140px] pointer-events-none select-none z-0" />
 
       <nav ref={navScrollRef} onDragOver={handleNavDragOver} className="relative z-10 flex-1 px-4 space-y-2 overflow-y-auto custom-scrollbar pb-6 pt-2">
         {appMode === 'email' && folders.map((folder, index) => {
