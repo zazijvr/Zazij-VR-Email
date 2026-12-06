@@ -66,6 +66,15 @@ export default function SettingsModal({
 
   useFocusTrap(modalRef, isSettingsOpen);
 
+  // Při otevřeném Nastavení se výzdoba pod ním zastaví (sníh, Santa, žárovky…) – jinak by se
+  // celé okno pod poloprůhledným dialogem překreslovalo každý snímek a WebKitGTK by se zadýchal.
+  useEffect(() => {
+    if (!isSettingsOpen) return;
+    const root = document.documentElement;
+    root.classList.add('vr-modal-open');
+    return () => root.classList.remove('vr-modal-open');
+  }, [isSettingsOpen]);
+
   useEffect(() => {
     if (isSettingsOpen) {
       checkUpdates();

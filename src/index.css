@@ -388,6 +388,15 @@ html.composer-open #root {
   14%  { transform: translate(calc(100vw + 40px), -40px) rotate(-6deg); }
   100% { transform: translate(calc(100vw + 40px), -40px) rotate(-6deg); }
 }
+/* Otevřený dialog (Nastavení): výzdoba pod ním stojí, sníh a Santa se nevykreslují –
+   pod poloprůhledným dialogem by se jinak celé okno překreslovalo každý snímek */
+html.vr-modal-open .vr-snow,
+html.vr-modal-open .vr-petals,
+html.vr-modal-open .vr-santa-flyby { display: none !important; }
+html.vr-modal-open :is(.vr-bulb, .vr-star, .vr-bauble, .vr-garland-sway, .vr-gallop,
+  .vr-rudolph-nose, .vr-sakura-sway, .vr-neon-logo, .animate-pulse) {
+  animation-play-state: paused !important;
+}
 @media (prefers-reduced-motion: reduce) {
   .vr-bulb, .vr-star, .vr-bauble, .vr-garland-sway, .vr-gallop { animation: none; }
   .vr-santa-flyby { display: none !important; }

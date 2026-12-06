@@ -337,7 +337,13 @@ export const XmasGarland: React.FC<{ className?: string }> = ({ className = '' }
         {[0.12, 0.3, 0.48, 0.66, 0.84].map((t, i) => {
           const [x, y] = branch(t);
           const c = BULB_COLORS[i % BULB_COLORS.length];
-          return <circle key={i} cx={x - 3} cy={y + 2} r="1.9" fill={c} className="vr-bulb" style={{ animationDelay: `${i * 0.35}s`, filter: `drop-shadow(0 0 2px ${c})` }} />;
+          // Záře jako průhledný kruh místo filtru drop-shadow – ten se při blikání přepočítává každý snímek
+          return (
+            <g key={i} className="vr-bulb" style={{ animationDelay: `${i * 0.35}s` }}>
+              <circle cx={x - 3} cy={y + 2} r="3.6" fill={c} opacity="0.3" />
+              <circle cx={x - 3} cy={y + 2} r="1.9" fill={c} />
+            </g>
+          );
         })}
       </g>
     </svg>
