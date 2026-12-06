@@ -269,9 +269,12 @@ html.composer-open #root {
   .vr-mascot { container-type: size; }
   .vr-mascot path { vector-effect: non-scaling-stroke; }
   .vr-mascot .vr-m-line { stroke-width: max(1.8px, 1.17cqw); }
-  .vr-mascot .vr-m-glow { stroke-width: calc(1.9 * max(1.8px, 1.17cqw)); }
+  .vr-mascot .vr-m-glow { stroke-width: calc(1.5 * max(1.8px, 1.17cqw)); }
   .vr-mascot .vr-m-core { stroke-width: calc(0.36 * max(1.8px, 1.17cqw)); }
 }
+/* V rozhraní slabší záře než v ilustracích – v malých ikonách by panáčci působili rozmazaně */
+.vr-mascot .vr-m-glow { opacity: 0.28; }
+.vr-mascot .vr-m-core { opacity: 0.5; }
 /* Santova čepice v SVG panáčků – jen ve vánočním motivu */
 :root[data-theme="xmas"] .vr-mascot .vr-m-hat { display: inline; }
 :root[data-theme="light"]  { --vr-m-line: #0e7490; --vr-m-core: #7dd3e3; }
