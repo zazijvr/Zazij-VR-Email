@@ -375,29 +375,70 @@ html.composer-open #root {
 :root[data-theme="xmas"] .vr-sidebar-art,
 :root[data-theme="xmas"] .vr-xmas-hide { display: none; }
 
-/* Santa přeletí přes horní část okna jednou za ~75 s */
+/* Santa jednou po spuštění přeletí přes hlavičku hlavního panelu (ThemeDecor.tsx SantaFlyby): pás výšky hlavičky
+   (--vr-rule-top z AppRule) uvnitř panelu, takže vylétá zpoza bočního menu. Jen počítač. */
+.vr-santa-band { display: none; }
+@media (min-width: 768px) {
+  :root[data-theme="xmas"] .vr-santa-band {
+    display: block; position: absolute; left: 0; right: 0; top: 0; height: var(--vr-rule-top, 150px);
+    overflow: hidden; pointer-events: none; z-index: 150; /* nad hlavičkou panelu (z 100) */
+    container-type: size;
+  }
+}
 .vr-santa-flyby {
-  position: fixed;
-  top: 22vh;
-  left: 0;
-  z-index: 150; /* nad hlavičkami (z 100), pod dialogy (z 300) */
-  pointer-events: none;
-  transform: translateX(-320px);
-  animation: vr-santa-fly 75s linear 8s infinite;
+  position: absolute; left: 0; top: calc(50cqh - 26px);
+  transform: translateX(-240px);
+  animation: vr-santa-fly 9s linear 2.5s 1 both;
 }
 @keyframes vr-santa-fly {
-  0%   { transform: translate(-320px, 30px) rotate(-4deg); }
-  14%  { transform: translate(calc(100vw + 40px), -40px) rotate(-6deg); }
-  100% { transform: translate(calc(100vw + 40px), -40px) rotate(-6deg); }
+  0%   { transform: translate(-240px, 10px) rotate(-3deg); }
+  100% { transform: translate(calc(100cqw + 40px), -14px) rotate(-5deg); }
 }
 /* Otevřený dialog (Nastavení): výzdoba pod ním stojí, sníh a Santa se nevykreslují –
    pod poloprůhledným dialogem by se jinak celé okno překreslovalo každý snímek */
-html:is(.vr-modal-open, .vr-still) :is(.vr-snow, .vr-petals, .vr-santa-flyby) { display: none !important; }
+html:is(.vr-modal-open, .vr-still) :is(.vr-snow, .vr-petals, .vr-santa-band) { display: none !important; }
 html:is(.vr-modal-open, .vr-still) :is(.vr-bulb, .vr-star, .vr-bauble, .vr-garland-sway, .vr-gallop,
   .vr-rudolph-nose, .vr-sakura-sway, .vr-neon-logo, .animate-pulse) {
   animation-play-state: paused !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .vr-bulb, .vr-star, .vr-bauble, .vr-garland-sway, .vr-gallop { animation: none; }
-  .vr-santa-flyby { display: none !important; }
+  .vr-santa-band { display: none !important; }
 }
+
+/* ───────── Linka přes celou aplikaci (AppRule.tsx) – jako v Bráně ─────────
+   Tenká čára neon → růžová ve výšce spodku hlavičky stránky přes menu i panel; po zobrazení sekce po ní jednou
+   proběhne světelný puls (animuje se jen jednou, pak stojí – nic se nepřekresluje). Barvy z motivu. */
+.vr-app-rule {
+  display: none;
+  position: absolute; left: 0; right: 0; top: var(--vr-rule-top, 0); height: 1px;
+  z-index: 60; /* nad menu i panelem (oba z 10 – hlavička z 100 je uvnitř panelu), pod Nastavením (z 100) a dialogy */
+  pointer-events: none; overflow: hidden;
+  background: linear-gradient(90deg, transparent 0%, rgb(var(--c-neon-blue) / .5) 10%, rgb(var(--c-neon-blue) / .5) 68%,
+    rgb(var(--c-neon-purple) / .5) 88%, transparent 100%);
+  box-shadow: 0 0 6px rgb(var(--c-neon-blue) / .35);
+}
+.vr-app-rule::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 160px; left: -160px;
+  background: linear-gradient(90deg, transparent, rgb(var(--c-neon-blue)) 45%, #fff 55%, transparent);
+}
+.vr-app-rule-run::after { animation: vr-app-rule-run 3.2s cubic-bezier(.45,.05,.55,.95) 1 forwards; }
+@keyframes vr-app-rule-run { from { left: -160px; } to { left: 100%; } }
+@media (min-width: 768px) {
+  html.vr-has-rule .vr-app-rule { display: block; }
+}
+/* Horní hrana aplikace: jedna souvislá linka přes menu i panel, stejné barvy jako linka pod hlavičkou */
+.vr-app-top-rule {
+  position: absolute; left: 0; right: 0; top: 0; height: 1px; z-index: 30; pointer-events: none;
+  background: linear-gradient(90deg, rgb(var(--c-neon-blue) / .55) 0%, rgb(var(--c-neon-blue) / .4) 60%,
+    rgb(var(--c-neon-purple) / .35) 85%, transparent 100%);
+  box-shadow: 0 0 6px rgb(var(--c-neon-blue) / .3);
+}
+@media (min-width: 768px) { .vr-app-top-rule { z-index: 60; } }
+
+/* Svislý předěl menu | panel: s linkou začíná až pod ní (logo a hlavička jsou nahoře jeden celek) */
+.vr-sidebar-divider { position: absolute; right: 0; top: 0; bottom: 0; width: 1px; pointer-events: none;
+  background: rgb(var(--c-neon-blue) / .12); z-index: 30; }
+html.vr-has-rule .vr-sidebar-divider { top: var(--vr-rule-top, 0); }
+@media (prefers-reduced-motion: reduce) { .vr-app-rule::after { display: none; } }
+html.vr-still .vr-app-rule::after { display: none; }

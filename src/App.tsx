@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef, useMemo, lazy, Suspense } from 'react';
+import { AppRule } from './components/AppRule';
 import { useQuery } from '@tanstack/react-query';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
@@ -881,10 +882,9 @@ function App() {
   }, []);
 
   return (
-    <div className="flex flex-col h-[100dvh] w-full overflow-hidden app-bg relative md:border border-neon-blue/20 shadow-2xl select-none pt-[env(safe-area-inset-top)]">
+    <div className="flex flex-col h-[100dvh] w-full overflow-hidden app-bg relative md:border md:border-t-0 border-neon-blue/20 shadow-2xl select-none pt-[env(safe-area-inset-top)]">
       {/* Výzdoba motivů – vidět jen ve vánočním / Sakuře */}
       <Snowfall />
-      <SantaFlyby />
       <Petals />
       {xmasPrompt && (
         <XmasThemePrompt
@@ -905,11 +905,14 @@ function App() {
       />
 
 
-      <div className="flex flex-1 overflow-hidden relative">
-
+      <div className="vr-shell flex flex-1 overflow-hidden relative">
+        {/* Jedna neonová linka přes menu i panel ve výšce spodku hlavičky; puls znovu po přepnutí sekce */}
+        <AppRule key={`${appMode}|${activeFolder}|${activeCalendarView}`} />
 
         {/* Vizuální scelení celé aplikace shora - kyberpunkový top okraj rozhraní */}
-        <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-neon-blue/80 via-neon-blue/20 to-transparent shadow-[0_0_15px_rgb(var(--c-neon-blue)/0.8)] z-30 md:z-[100] pointer-events-none"></div>
+        {/* Jedna souvislá linka přes menu i panel (hlavičky panelu vlastní horní linku nemají – na hraně menu | panel
+            by začínala znovu naplno a přechod by nebyl čistý). Stejný styl jako linka pod hlavičkou (index.css) */}
+        <div aria-hidden="true" className="vr-app-top-rule"></div>
 
         {/* Overlay pro mobilní menu */}
         {isMobileMenuOpen && (googleToken || activeImap) && (
@@ -944,6 +947,8 @@ function App() {
         <div
           className="flex-1 h-full z-10 relative overflow-hidden"
         >
+          {/* Vánoce: Santa jednou po spuštění přeletí přes hlavičku panelu */}
+          <SantaFlyby />
           {appMode === 'email' ? (
             <MailProviderProvider value={mailProvider}>
               <EmailApp

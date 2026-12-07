@@ -2,6 +2,7 @@ import type { CalendarEvent } from '../../../types/calendar';
 import { Search, ChevronLeft, ChevronRight, Loader2, Plus } from 'lucide-react';
 import { Mascot } from '../../../components/Mascot';
 import { XmasGarland, XmasLights } from '../../../components/ThemeDecor';
+import { useAppRuleAnchor } from '../../../components/AppRule';
 import { getEventBgColor, getEventSolidColor, getEventColor } from '../utils/eventColors';
 
 interface MonthViewProps {
@@ -47,6 +48,8 @@ export default function MonthView({
   setSelectedEvent,
   activeCalendarView,
 }: MonthViewProps) {
+  /** Hlavička – po její spodní hraně vede linka přes celou aplikaci (AppRule) */
+  const headRef = useAppRuleAnchor<HTMLDivElement>();
 
   // Algoritmus pro generování buněk
   const calendarCells = [];
@@ -198,7 +201,8 @@ export default function MonthView({
 
   return (
     <div className="w-full h-full flex flex-col overflow-hidden">
-      <div className="flex flex-shrink-0 items-center justify-between gap-4 p-5 md:p-8 border-b border-neon-blue/20 bg-navy-card backdrop-blur-md relative z-10 overflow-visible">
+      {/* Spodní hranu na počítači kreslí linka přes celou aplikaci (AppRule), na telefonu zůstává rámeček */}
+      <div ref={headRef} className="flex flex-shrink-0 items-center justify-between gap-4 p-5 md:p-8 border-b md:border-b-0 border-neon-blue/20 bg-navy-card backdrop-blur-md relative z-10 overflow-visible">
          {/* Vánoce: větev s baňkami místo neonových žil a světýlka přes spodní hranu */}
          <div className="hidden md:block"><XmasGarland className="absolute right-0 top-0 w-[300px] h-[130px] pointer-events-none z-[6]" /></div>
          <XmasLights />

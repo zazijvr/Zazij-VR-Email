@@ -4,6 +4,7 @@ import { Search, Clock, ChevronRight } from 'lucide-react';
 import { Mascot } from '../../../components/Mascot';
 import { getEventSolidColor } from '../utils/eventColors';
 import { XmasGarland, XmasLights } from '../../../components/ThemeDecor';
+import { useAppRuleAnchor } from '../../../components/AppRule';
 
 interface AgendaViewProps {
   events: CalendarEvent[];
@@ -24,6 +25,8 @@ export default function AgendaView({
    setSelectedEvent,
    activeCalendarView,
 }: AgendaViewProps) {
+    /** Hlavička – po její spodní hraně vede linka přes celou aplikaci (AppRule) */
+    const headRef = useAppRuleAnchor<HTMLDivElement>();
     const today = new Date();
     today.setHours(0,0,0,0);
     
@@ -72,9 +75,8 @@ export default function AgendaView({
          </div>
 
          {/* Desktop Title Bar (Sjednoceno s EmailApp.jsx - volně plující nahoře) */}
-         <div className="hidden md:flex flex-shrink-0 items-center justify-between gap-4 p-8 border-none bg-navy-card backdrop-blur-md relative z-[100] overflow-visible">
-            {/* Horní neonová linka (pro konzistenci) */}
-            <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-neon-blue/80 via-neon-blue/20 to-transparent shadow-[0_0_15px_rgb(var(--c-neon-blue)/0.5)] pointer-events-none z-20"></div>
+         <div ref={headRef} className="hidden md:flex flex-shrink-0 items-center justify-between gap-4 p-8 border-none bg-navy-card backdrop-blur-md relative z-[100] overflow-visible">
+            {/* Horní linku kreslí souvislá linka přes celou aplikaci (App.tsx .vr-app-top-rule) */}
 
             {/* Vánoce: větev s baňkami a světýlka */}
             <XmasGarland className="absolute right-0 top-0 w-[300px] h-[130px] pointer-events-none z-[6]" />
@@ -108,8 +110,7 @@ export default function AgendaView({
               </div>
             </div>
 
-            {/* Aplikace neonové lajny zespodu hlavní hlavičky složek - Synchronizováno s Emailem */}
-            <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-neon-blue via-neon-blue/50 to-neon-blue/10 drop-shadow-[0_0_10px_rgb(var(--c-neon-blue))] pointer-events-none z-20"></div>
+            {/* Spodní linku kreslí linka přes celou aplikaci (AppRule – navazuje přes boční menu) */}
          </div>
 
          {/* Sub-toolbar s vyhledáváním (Desktop) - teď samostatně! */}

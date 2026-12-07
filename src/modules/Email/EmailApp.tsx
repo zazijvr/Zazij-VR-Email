@@ -16,6 +16,7 @@ import type { ComposerConfig, ComposerSuccess } from '../../types/composer';
 import { Mascot } from '../../components/Mascot';
 import { SakuraBranch, XmasGarland, XmasLights } from '../../components/ThemeDecor';
 import { useHistoryBack } from '../../hooks/useHistoryBack';
+import { useAppRuleAnchor } from '../../components/AppRule';
 
 const errorText = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
@@ -48,6 +49,8 @@ const getFolderIcon = (folder: string) => {
 };
 
 export default function EmailApp({ googleToken, activeFolder, unreadCounts, setUnreadCounts, triggerCompose, mailtoRequest, triggerMove, loginWithGoogle, isVerticalLayout, customLabels, userEmail }: EmailAppProps) {
+  /** Hlavička složky – po její spodní hraně vede linka přes celou aplikaci (AppRule) */
+  const headRef = useAppRuleAnchor<HTMLDivElement>();
   const [selectedEmailId, setSelectedEmailId] = useState<string | null>(null);
   const provider = useMailProvider();
   const queryClient = useQueryClient();
@@ -339,10 +342,9 @@ export default function EmailApp({ googleToken, activeFolder, unreadCounts, setU
   return (
     <div className="w-full h-full flex flex-col overflow-hidden">
       {(provider || googleToken) && (
-        <div className="hidden md:flex flex-shrink-0 items-center justify-between gap-4 p-8 border-none bg-navy-card backdrop-blur-md relative z-[100] overflow-visible">
+        <div ref={headRef} className="hidden md:flex flex-shrink-0 items-center justify-between gap-4 p-8 border-none bg-navy-card backdrop-blur-md relative z-[100] overflow-visible">
 
-          {/* Synchronizovaná horní neonová linka (Úplně stejná jako u EmailDetail) */}
-          <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-neon-blue/80 via-neon-blue/20 to-transparent shadow-[0_0_15px_rgb(var(--c-neon-blue)/0.5)] pointer-events-none z-20"></div>
+          {/* Horní linku kreslí souvislá linka přes celou aplikaci (App.tsx .vr-app-top-rule) */}
 
           {/* Dekorativní kyberpunkové žíly - Efekt vrácený na pravou stranu */}
           {/* Neonové čáry – ukotvené ke spodku hlavičky, takže „zatékají“ pod její spodní okraj */}
@@ -375,8 +377,7 @@ export default function EmailApp({ googleToken, activeFolder, unreadCounts, setU
               </div>
             </div>
           </div>
-          {/* Aplikace neonové lajny zespodu hlavní hlavičky složek - Synchronizováno s Emailem */}
-          <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-neon-blue via-neon-blue/50 to-neon-blue/10 drop-shadow-[0_0_10px_rgb(var(--c-neon-blue))] pointer-events-none z-20"></div>
+          {/* Spodní linku kreslí linka přes celou aplikaci (AppRule – navazuje přes boční menu) */}
         </div>
       )}
 

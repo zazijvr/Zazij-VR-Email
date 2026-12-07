@@ -423,9 +423,15 @@ const Reindeer: React.FC<{ x: number; y: number; nose?: boolean; delay?: number 
  * Santa na saních se třemi soby – jednou za čas přeletí přes horní část okna (jen vánoční motiv).
  * Celé je to CSS animace s dlouhou pauzou, žádné časovače v JS.
  */
-export const SantaFlyby: React.FC = () => (
-  <div className="vr-xmas-only vr-santa-flyby" aria-hidden="true">
-    <svg viewBox="-40 -6 240 56" className="w-[260px] h-auto">
+/** Santa se soby jednou po spuštění přeletí přes hlavičku hlavního panelu (jen vánoční motiv, počítač).
+ *  Je uvnitř panelu – vylétá zpoza bočního menu a panel ho ořízne; po přeletu se odstraní (nic se nepřekresluje). */
+export const SantaFlyby: React.FC = () => {
+  const [done, setDone] = React.useState(false);
+  if (done) return null;
+  return (
+  <div className="vr-santa-band" aria-hidden="true">
+   <div className="vr-santa-flyby" onAnimationEnd={(e) => { if (e.target === e.currentTarget) setDone(true); }}>
+    <svg viewBox="-40 -6 240 56" className="w-[200px] h-auto">
       <g fill="#f2c14e">
         {[[-34, 30, 0.9], [-26, 26, 1.3], [-18, 31, 1], [-10, 27, 1.5], [-3, 32, 1.1]].map(([cx, cy, r], i) => (
           <circle key={i} cx={cx} cy={cy} r={r} className="vr-bulb" style={{ animationDelay: `${i * 0.15}s`, animationDuration: '0.9s' }} />
@@ -449,5 +455,7 @@ export const SantaFlyby: React.FC = () => (
       <Reindeer x={124} y={10} delay={0.24} />
       <Reindeer x={158} y={4} nose />
     </svg>
+   </div>
   </div>
-);
+  );
+};
