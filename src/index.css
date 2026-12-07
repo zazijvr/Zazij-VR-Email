@@ -263,17 +263,18 @@ html.composer-open #root {
    se celé plátno zvětší jednotně o 30 %, aby postava vyplnila dlaždici jako dřív. */
 .vr-mascot { overflow: visible; }
 .vr-mascot > svg { overflow: visible; transform: scale(1.3); transform-origin: 50% 50%; }
-/* Čára 0,9 % plátna (×1,3 zvětšení = 1,17 % dlaždice), ale v malých ikonách nejméně 1,8 px – jinak by zmizela.
+/* Čára 0,9 % plátna (×1,3 zvětšení = 1,17 % dlaždice), v malých ikonách nejméně 1,1 px (silnější čára
+   v dlaždici ~64 px slévala detaily – brýle, obličej).
    Bez podpory jednotek cqw zůstanou tloušťky ze SVG. */
 @supports (width: 1cqw) {
   .vr-mascot { container-type: size; }
   .vr-mascot path { vector-effect: non-scaling-stroke; }
-  .vr-mascot .vr-m-line { stroke-width: max(1.8px, 1.17cqw); }
-  .vr-mascot .vr-m-glow { stroke-width: calc(1.5 * max(1.8px, 1.17cqw)); }
-  .vr-mascot .vr-m-core { stroke-width: calc(0.36 * max(1.8px, 1.17cqw)); }
+  .vr-mascot .vr-m-line { stroke-width: max(1.1px, 1.17cqw); }
+  .vr-mascot .vr-m-glow { stroke-width: calc(1.4 * max(1.1px, 1.17cqw)); }
+  .vr-mascot .vr-m-core { stroke-width: calc(0.36 * max(1.1px, 1.17cqw)); }
 }
 /* V rozhraní slabší záře než v ilustracích – v malých ikonách by panáčci působili rozmazaně */
-.vr-mascot .vr-m-glow { opacity: 0.28; }
+.vr-mascot .vr-m-glow { opacity: 0.22; }
 .vr-mascot .vr-m-core { opacity: 0.5; }
 /* Santova čepice v SVG panáčků – jen ve vánočním motivu */
 :root[data-theme="xmas"] .vr-mascot .vr-m-hat { display: inline; }
@@ -305,17 +306,22 @@ html.composer-open #root {
   pointer-events: none;
   overflow: hidden;
 }
+/* Sníh jen v pásu hlavičky: na Linuxu (WebKitGTK bez DMA-BUF) kreslí každý snímek procesor
+   a sníh přes celé okno by překresloval i seznam zpráv */
+:root[data-theme="xmas"] .vr-snow { bottom: auto; height: 190px; }
 .vr-snow > span {
   position: absolute;
   top: -12px;
   border-radius: 9999px;
   background: #ffffff;
+  opacity: var(--o, 0.6);
   animation: vr-snowfall linear infinite;
 }
 @keyframes vr-snowfall {
-  0%   { transform: translate3d(0, -12px, 0); }
-  50%  { transform: translate3d(var(--sway, 14px), 50vh, 0); }
-  100% { transform: translate3d(0, 105vh, 0); }
+  0%   { transform: translate3d(0, -12px, 0); opacity: var(--o, 0.6); }
+  50%  { transform: translate3d(var(--sway, 14px), 90px, 0); }
+  75%  { opacity: var(--o, 0.6); }
+  100% { transform: translate3d(0, 200px, 0); opacity: 0; }
 }
 /* Sakura: padající okvětní lístky */
 .vr-petals > span {
@@ -356,11 +362,7 @@ html.composer-open #root {
 /* ───────── Vánoční motiv: světýlka, baňky, krajinka, Santa (ThemeDecor.tsx) ───────── */
 @keyframes vr-bulb-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 .vr-bulb { animation: vr-bulb-blink 1.8s ease-in-out infinite; }
-@keyframes vr-star-glow {
-  0%, 100% { filter: drop-shadow(0 0 2px #f2c14e) drop-shadow(0 0 6px #f2c14e); }
-  50%      { filter: drop-shadow(0 0 1px #f2c14e); }
-}
-.vr-star { animation: vr-star-glow 2.4s ease-in-out infinite; }
+.vr-star { animation: vr-bulb-blink 2.4s ease-in-out infinite; }
 @keyframes vr-bauble-swing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 .vr-bauble { animation: vr-bauble-swing 3.6s ease-in-out infinite; transform-box: view-box; }
 @keyframes vr-garland-sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-1.2deg); } }
@@ -390,10 +392,8 @@ html.composer-open #root {
 }
 /* Otevřený dialog (Nastavení): výzdoba pod ním stojí, sníh a Santa se nevykreslují –
    pod poloprůhledným dialogem by se jinak celé okno překreslovalo každý snímek */
-html.vr-modal-open .vr-snow,
-html.vr-modal-open .vr-petals,
-html.vr-modal-open .vr-santa-flyby { display: none !important; }
-html.vr-modal-open :is(.vr-bulb, .vr-star, .vr-bauble, .vr-garland-sway, .vr-gallop,
+html:is(.vr-modal-open, .vr-still) :is(.vr-snow, .vr-petals, .vr-santa-flyby) { display: none !important; }
+html:is(.vr-modal-open, .vr-still) :is(.vr-bulb, .vr-star, .vr-bauble, .vr-garland-sway, .vr-gallop,
   .vr-rudolph-nose, .vr-sakura-sway, .vr-neon-logo, .animate-pulse) {
   animation-play-state: paused !important;
 }

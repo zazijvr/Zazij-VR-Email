@@ -10,7 +10,7 @@ import { checkForUpdate, installUpdate, isUpdaterSupported, type UpdateProgress 
 import type { Update } from '@tauri-apps/plugin-updater';
 import type { GmailLabel } from '../types/gmail';
 import { ThemeTile } from './ThemeDecor';
-import { chooseTheme, selectableThemes, useTheme } from '../theme';
+import { chooseTheme, getDecorMotion, selectableThemes, setDecorMotion, useTheme } from '../theme';
 import type { UserInfo } from '../types/account';
 
 interface SettingsModalProps {
@@ -54,6 +54,7 @@ export default function SettingsModal({
 }: SettingsModalProps) {
   const [activeTab, setActiveTab] = useState('general');
   const theme = useTheme();
+  const [decorMotion, setDecorMotionState] = useState(getDecorMotion);
   const modalRef = useRef<HTMLDivElement>(null);
   const [localVersion, setLocalVersion] = useState('');
   const [cloudVersion, setCloudVersion] = useState('');
@@ -163,6 +164,18 @@ export default function SettingsModal({
                 <ThemeTile key={t.id} theme={t} selected={t.id === theme} onSelect={() => chooseTheme(t.id)} />
               ))}
             </div>
+            <label className="mt-4 flex items-center justify-between gap-4 p-4 rounded-2xl bg-navy-card border border-neon-blue/[0.15] cursor-pointer">
+              <span className="flex flex-col gap-0.5">
+                <span className="text-slate-200 font-bold">Animovaná výzdoba</span>
+                <span className="text-sm text-slate-400">Padající sníh, blikání a pohyb výzdoby. Vypnutím se aplikace na slabším počítači zrychlí.</span>
+              </span>
+              <input
+                type="checkbox"
+                className="w-5 h-5 shrink-0 accent-[rgb(var(--c-neon-blue))] cursor-pointer"
+                checked={decorMotion}
+                onChange={(e) => { setDecorMotion(e.target.checked); setDecorMotionState(e.target.checked); }}
+              />
+            </label>
           </div>
 
           <div className="flex flex-col sm:block">

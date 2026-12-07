@@ -78,6 +78,26 @@ export const applyTheme = (id: ThemeId = getTheme()) => {
   else delete root.dataset.scheme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', info.preview.bg);
   window.VrAndroid?.postMessage(JSON.stringify({ type: 'statusBar', light: !!info.light }));
+  root.classList.toggle('vr-still', !getDecorMotion());
+};
+
+// Animovaná výzdoba (sníh, Santa, blikání, houpání). Vypnutá = výzdoba zůstane, jen stojí –
+// na pomalejším počítači (Linux kreslí bez grafické karty) ušetří překreslování.
+const MOTION_KEY = 'vr-decor-motion';
+export const getDecorMotion = (): boolean => {
+  try {
+    return localStorage.getItem(MOTION_KEY) !== 'off';
+  } catch {
+    return true;
+  }
+};
+export const setDecorMotion = (on: boolean) => {
+  try {
+    localStorage.setItem(MOTION_KEY, on ? 'on' : 'off');
+  } catch {
+    /* bez úložiště jen pro toto spuštění */
+  }
+  document.documentElement.classList.toggle('vr-still', !on);
 };
 
 export const setTheme = (id: ThemeId) => {

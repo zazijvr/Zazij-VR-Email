@@ -9,7 +9,7 @@ import { ThemeInfo } from '../theme';
 export const Snowfall: React.FC = () => {
   const flakes = useMemo(
     () =>
-      Array.from({ length: 30 }, (_, i) => {
+      Array.from({ length: 15 }, (_, i) => {
         const size = 2 + Math.random() * 3.5;
         return {
           key: i,
@@ -17,9 +17,9 @@ export const Snowfall: React.FC = () => {
             left: `${Math.random() * 100}%`,
             width: `${size}px`,
             height: `${size}px`,
-            opacity: 0.35 + Math.random() * 0.5,
-            animationDuration: `${9 + Math.random() * 10}s`,
-            animationDelay: `${-Math.random() * 18}s`,
+            '--o': 0.35 + Math.random() * 0.5,
+            animationDuration: `${5 + Math.random() * 5}s`,
+            animationDelay: `${-Math.random() * 10}s`,
             '--sway': `${(Math.random() - 0.5) * 40}px`,
           } as React.CSSProperties,
         };
@@ -367,6 +367,7 @@ export const XmasCorner: React.FC<{ className?: string }> = ({ className = '' })
       ].map(([cx, cy, c, d], i) => (
         <circle key={i} cx={cx as number} cy={cy as number} r="2.6" fill={c as string} className="vr-bulb" style={{ animationDelay: `${d}s` }} />
       ))}
+      <circle cx="32" cy="9" r="9" fill="#f2c14e" opacity="0.22" />
       <path className="vr-star" d="M32 0 L34.4 6 L41 6.3 L35.9 10.4 L37.7 16.8 L32 13.2 L26.3 16.8 L28.1 10.4 L23 6.3 L29.6 6 Z" fill="#f2c14e" />
     </g>
     {/* dárky */}
